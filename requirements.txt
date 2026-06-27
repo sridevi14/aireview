@@ -1,0 +1,11 @@
+requests>=2.31
+typer>=0.12
+rich>=13.7
+questionary>=2.0
+PyYAML>=6.0
+
+# Optional cloud providers (install only if you use them):
+#   pip install openai
+#   pip install anthropic
+# Optional richer symbol lookup (falls back to ripgrep/regex if absent):
+#   pip install tree-sitter tree-sitter-languages

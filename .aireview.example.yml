@@ -1,0 +1,30 @@
+# Copy to .aireview.yml in a repo to customise reviews for that project.
+# All fields are optional; these are the defaults.
+
+provider: ollama                     # ollama | openai | anthropic
+model: qwen2.5-coder:7b-instruct-q4_K_M
+
+# Verify with a (possibly stronger) model. Leave unset to reuse the reviewer.
+# verifier_provider: anthropic
+# verifier_model: claude-opus-4-8
+
+ollama_host: http://localhost:11434
+
+scopes:                              # what to look for
+  - correctness
+  - security
+  - style
+  - performance
+
+max_agent_iterations: 8              # tool calls per file before forcing an answer
+max_tokens_per_file: 8000
+min_confidence: 0.6                  # drop verified findings below this
+verify: true                        # run the adversarial self-verification pass
+
+max_files: 50
+exclude_globs:
+  - "**/*.lock"
+  - "**/*.min.js"
+  - "**/node_modules/**"
+  - "**/dist/**"
+# include_globs: ["src/**"]          # if set, only these are reviewed
